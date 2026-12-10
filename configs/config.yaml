@@ -1,0 +1,51 @@
+
+# ==========================================
+# CloudGuard AI - Project Configuration
+# ==========================================
+
+project:
+  name: "CloudGuard AI"
+  version: "1.0.0"
+  description: "AI-assisted cloud server risk classification and simulated resource optimization"
+
+# Dataset configuration
+data:
+  raw_path: "data/raw/Failure_Prediction.csv"
+  processed_path: "data/processed"
+  target_column: "failure_risk"
+  group_column: "node_id"
+
+# Risk classification
+classification:
+  target_classes:
+    - "Low"
+    - "Medium"
+    - "High"
+
+  primary_metric: "f1_macro"
+  secondary_metrics:
+    - "accuracy"
+    - "balanced_accuracy"
+    - "precision_macro"
+    - "recall_macro"
+
+  high_risk_class: "High"
+
+# Reproducibility
+random_state: 42
+
+# Model storage
+models:
+  classification_dir: "models/classification"
+  reinforcement_learning_dir: "models/reinforcement_learning"
+
+# Reports
+reports:
+  figures_dir: "reports/figures"
+  metrics_dir: "reports/metrics"
+
+# Dashboard
+dashboard:
+  title: "CloudGuard AI Dashboard"
+  page_icon: "☁️"
+  layout: "wide"
