@@ -2,9 +2,9 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from pathlib import Path
 
 
-# Page configuration
 st.set_page_config(
     page_title="Model Performance | CloudGuard AI",
     page_icon="📈",
@@ -12,84 +12,103 @@ st.set_page_config(
 )
 
 
-# Page heading
+# Project paths
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "notebook_08"
+    / "holdout_metrics.csv"
+)
+CV_RESULTS_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "notebook_08"
+    / "tuning_summary.csv"
+)
+
+
 st.title("📈 Model Performance")
 st.write(
-    "Compare machine learning models evaluated in the CloudGuard AI research project."
+    "Evaluation and comparison of machine learning models "
+    "developed in the CloudGuard AI research project."
 )
 
 st.divider()
 
 
-# Final holdout results
+# Load actual holdout results
 st.header("Tuned Model Performance — Final Holdout")
 
+if not RESULTS_PATH.exists():
+    st.error(f"Holdout results file not found: {RESULTS_PATH}")
+    st.stop()
+
+df = pd.read_csv(RESULTS_PATH)
+
+required_columns = [
+    "Model",
+    "Accuracy",
+    "Balanced_Accuracy",
+    "Macro_Precision",
+    "Macro_Recall",
+    "Macro_F1",
+    "High_Risk_Recall",
+]
+
+missing_columns = [
+    column for column in required_columns
+    if column not in df.columns
+]
+
+if missing_columns:
+    st.error(f"Missing columns in results CSV: {missing_columns}")
+    st.stop()
+
 st.caption(
-    "Results below are from the 5,002-row holdout containing 30 servers "
-    "not present in the development set."
+    "These results come from the reserved holdout containing "
+    "5,000 records from 30 servers excluded from model development. "
+    "The holdout was not used for hyperparameter tuning or model selection."
 )
 
-performance_data = {
-    "Model": [
-        "Logistic Regression",
-        "CatBoost",
-        "LightGBM",
-        "XGBoost",
-        "Extra Trees",
-        "Random Forest",
-    ],
-    "Accuracy": [
-        0.996801, 0.990404, 0.987205,
-        0.987005, 0.981008, 0.977809,
-    ],
-    "Balanced Accuracy": [
-        0.997451, 0.988818, 0.984280,
-        0.983005, 0.976921, 0.975479,
-    ],
-    "Macro Precision": [
-        0.992353, 0.985820, 0.985435,
-        0.985829, 0.978496, 0.975190,
-    ],
-    "Macro Recall": [
-        0.997451, 0.988818, 0.984280,
-        0.983005, 0.976921, 0.975479,
-    ],
-    "Macro F1": [
-        0.994867, 0.987306, 0.984856,
-        0.984407, 0.977705, 0.975333,
-    ],
-    "High Risk Recall": [
-        1.000000, 0.985626, 0.977413,
-        0.973306, 0.967146, 0.971253,
-    ],
-}
 
-df = pd.DataFrame(performance_data)
+# Prepare readable column names
+display_df = df.rename(
+    columns={
+        "Balanced_Accuracy": "Balanced Accuracy",
+        "Macro_Precision": "Macro Precision",
+        "Macro_Recall": "Macro Recall",
+        "Macro_F1": "Macro F1",
+        "High_Risk_Recall": "High Risk Recall",
+    }
+)
 
-
-# Best model metrics
-best_model = df.loc[df["Macro F1"].idxmax()]
+best_model = display_df.loc[
+    display_df["Macro F1"].idxmax()
+]
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.metric("Best Model", best_model["Model"])
+    st.metric("Selected Model", best_model["Model"])
 
 with col2:
-    st.metric("Best Macro F1", f"{best_model['Macro F1']:.4f}")
+    st.metric("Holdout Accuracy", f"{best_model['Accuracy']:.2%}")
 
 with col3:
-    st.metric("High Risk Recall", f"{best_model['High Risk Recall']:.2%}")
+    st.metric("Holdout Macro F1", f"{best_model['Macro F1']:.2%}")
 
 
 st.divider()
 
 
-# Results table
-st.header("Model Comparison Table")
+# Model comparison table
+st.header("Final Holdout Model Comparison")
 
 st.dataframe(
-    df.style.format(
+    display_df.style.format(
         {
             "Accuracy": "{:.4f}",
             "Balanced Accuracy": "{:.4f}",
@@ -107,27 +126,29 @@ st.dataframe(
 st.divider()
 
 
-# Interactive metric selection
+# Interactive performance comparison
 st.header("Interactive Performance Comparison")
+
+metric_options = {
+    "Accuracy": "Accuracy",
+    "Balanced Accuracy": "Balanced Accuracy",
+    "Macro Precision": "Macro Precision",
+    "Macro Recall": "Macro Recall",
+    "Macro F1": "Macro F1",
+    "High Risk Recall": "High Risk Recall",
+}
 
 selected_metric = st.selectbox(
     "Select evaluation metric",
-    [
-        "Accuracy",
-        "Balanced Accuracy",
-        "Macro Precision",
-        "Macro Recall",
-        "Macro F1",
-        "High Risk Recall",
-    ],
+    list(metric_options.keys()),
 )
 
 fig = px.bar(
-    df.sort_values(selected_metric, ascending=False),
+    display_df.sort_values(selected_metric, ascending=False),
     x="Model",
     y=selected_metric,
     color="Model",
-    title=f"Model Comparison — {selected_metric}",
+    title=f"Final Holdout Comparison — {selected_metric}",
     text_auto=".4f",
 )
 
@@ -143,23 +164,49 @@ st.plotly_chart(fig, use_container_width=True)
 st.divider()
 
 
+# Cross-validation results
+st.header("Hyperparameter Tuning — Cross-Validation")
+
+if CV_RESULTS_PATH.exists():
+    cv_df = pd.read_csv(CV_RESULTS_PATH)
+
+    st.write(
+        "The following results summarize group-aware cross-validation "
+        "on the development data. These are separate from final holdout results."
+    )
+
+    st.dataframe(
+        cv_df,
+        use_container_width=True,
+        hide_index=True,
+    )
+else:
+    st.info("Cross-validation summary file is not available.")
+
+
+st.divider()
+
+
 # Interpretation
 st.header("Performance Interpretation")
 
 st.success(
-    f"{best_model['Model']} achieved the highest Macro F1 "
-    f"({best_model['Macro F1']:.4f}) on the final holdout."
+    f"Logistic Regression was selected based on cross-validation "
+    f"and achieved a final holdout Macro F1 of "
+    f"{best_model['Macro F1']:.4f}."
 )
 
 st.info(
-    "A High Risk Recall of 100% means that all actual High-risk records "
-    "in this holdout were identified. It does not mean every predicted "
-    "High-risk record was correct."
+    f"Final holdout High Risk Recall: "
+    f"{best_model['High Risk Recall']:.2%}. "
+    "This measures the proportion of actual High-risk labelled records "
+    "identified by the classifier."
 )
 
 st.warning(
-    "These metrics evaluate classification against the supplied categorical "
-    "risk labels. They do not establish prediction of verified future failures."
+    "Research limitation: these metrics measure agreement with supplied "
+    "categorical risk labels. They do not establish prediction of verified "
+    "future server failures, causation, or prevention."
 )
 
 

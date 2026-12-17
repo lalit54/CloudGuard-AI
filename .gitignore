@@ -69,3 +69,55 @@ reports/metrics/*
 # Temporary files
 *.tmp
 *.bak
+
+
+# --------------------------------------------------
+# CloudGuard AI: dashboard-required artifacts
+# --------------------------------------------------
+
+# Notebook 08: final classification model and metrics
+!data/processed/notebook_08/
+data/processed/notebook_08/*
+!data/processed/notebook_08/best_tuned_model.joblib
+!data/processed/notebook_08/holdout_metrics.csv
+!data/processed/notebook_08/tuning_summary.csv
+
+# Notebook 09: explainability summaries
+!data/processed/notebook_09/
+data/processed/notebook_09/*
+!data/processed/notebook_09/explainability_summary.csv
+!data/processed/notebook_09/permutation_feature_importance.csv
+!data/processed/notebook_09/shap_global_feature_importance.csv
+
+# Notebook 10: reinforcement-learning summaries
+!data/processed/notebook_10/
+data/processed/notebook_10/*
+!data/processed/notebook_10/training_history.csv
+!data/processed/notebook_10/policy_evaluation_summary.csv
+!data/processed/notebook_10/policy_action_counts.csv
+!data/processed/notebook_10/q_table_action_summary.csv
+!data/processed/notebook_10/representative_trajectories.csv
+
+# Notebook 09: dashboard figures
+!reports/figures/09_permutation_feature_importance.png
+!reports/figures/09_shap_global_importance.png
+!reports/figures/09_coefficients_high.png
+!reports/figures/09_coefficients_medium.png
+!reports/figures/09_coefficients_low.png
+!reports/figures/09_shap_individual_waterfall.png
+!reports/figures/09_lime_individual_explanation.png
+!reports/figures/09_shap_class_low.png
+!reports/figures/09_shap_class_medium.png
+!reports/figures/09_shap_class_high.png
+
+# Notebook 10: dashboard figures
+!reports/figures/10_q_learning_training_rewards.png
+!reports/figures/10_epsilon_decay.png
+!reports/figures/10_policy_action_frequencies.png
+!reports/figures/10_preferred_actions_by_state.png
+!reports/figures/10_cpu_trajectories.png
+!reports/figures/10_ram_trajectories.png
+!reports/figures/10_temperature_trajectories.png
+
+# Local dashboard backups (not part of the published project)
+backups/

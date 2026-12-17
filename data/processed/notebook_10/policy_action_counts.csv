@@ -1,0 +1,10 @@
+Policy,Action,Count
+No Action,No Action,5000
+No Action,Redistribute Workload,0
+No Action,Scale Resources,0
+Random Policy,No Action,1664
+Random Policy,Redistribute Workload,1630
+Random Policy,Scale Resources,1706
+Trained Q-learning,No Action,4569
+Trained Q-learning,Redistribute Workload,210
+Trained Q-learning,Scale Resources,221
