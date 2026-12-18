@@ -326,7 +326,7 @@ NOTEBOOKS = {
     },
     "10": {
         "title": "Reinforcement Learning",
-        "file": "10_Reinforcement_Learning_AI_CORRECTED.ipynb",
+        "file": "10_Reinforcement_Learning_CloudGuard_AI_CORRECTED.ipynb",
         "purpose": "Explore resource-management decisions using tabular Q-learning in a synthetic environment.",
         "methodology": [
             "Define a discretized resource state space.",
