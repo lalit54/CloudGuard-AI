@@ -2,11 +2,21 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20CloudGuard%20AI-brightgreen?style=for-the-badge&logo=streamlit)](https://cloudguard-ai-psp64zqbyqtarjpbbkadpa.streamlit.app/)
 
+![CloudGuard AI Project Banner](docs/images/cloudguard-ai-banner.png)
+
 ### AI-Assisted Cloud Server Risk Classification & Simulated Resource Optimization
 
 CloudGuard AI is a machine learning research and portfolio project that explores cloud server risk classification, model explainability, and reinforcement learning-based resource-management decisions in a simulated environment.
 
 The project combines exploratory data analysis, data preprocessing, feature engineering, sampling techniques, traditional machine learning, ensemble learning, deep learning, hyperparameter tuning, explainable AI, and tabular Q-learning into an integrated Streamlit dashboard.
+
+## 🚀 Live Demo
+
+**Explore the deployed CloudGuard AI dashboard:**
+
+[![Open Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Application-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://cloudguard-ai-psp64zqbyqtarjpbbkadpa.streamlit.app/)
+
+[Launch CloudGuard AI](https://cloudguard-ai-psp64zqbyqtarjpbbkadpa.streamlit.app/)
 
 > **Research scope:** CloudGuard AI classifies supplied Low, Medium, and High risk labels. These labels are not verified future server-failure events. Its reinforcement learning experiment uses a synthetic simulator and does not demonstrate real-world failure prevention.
 
