@@ -1,0 +1,76 @@
+{
+  "project": "CloudGuard AI",
+  "notebook": "02_Preprocessing_CloudGuard_AI_CORRECTED",
+  "dataset_path": "data/raw/Failure_Prediction.csv",
+  "dataset_sha256": "3caad84a485c1090a776abe5bfd2919c54e4d6197eaedc6d096c3cb87480b152",
+  "rows": 25000,
+  "columns": 10,
+  "target_column": "failure_risk",
+  "group_column": "node_id",
+  "predictor_columns": [
+    "cpu_usage_percent",
+    "ram_usage_percent",
+    "disk_usage_percent",
+    "network_usage_percent",
+    "active_jobs",
+    "idle_time_minutes",
+    "power_consumption_watts",
+    "temperature_celsius"
+  ],
+  "numerical_features": [
+    "cpu_usage_percent",
+    "ram_usage_percent",
+    "disk_usage_percent",
+    "network_usage_percent",
+    "active_jobs",
+    "idle_time_minutes",
+    "power_consumption_watts",
+    "temperature_celsius"
+  ],
+  "categorical_features": [],
+  "random_state": 42,
+  "splitter": "StratifiedGroupKFold",
+  "n_splits": 5,
+  "selected_fold": 0,
+  "train_rows": 20000,
+  "holdout_rows": 5000,
+  "train_servers": 120,
+  "holdout_servers": 30,
+  "server_overlap": 0,
+  "train_class_counts": {
+    "Low": 10149,
+    "Medium": 7909,
+    "High": 1942
+  },
+  "holdout_class_counts": {
+    "Low": 2558,
+    "Medium": 1956,
+    "High": 486
+  },
+  "processed_feature_names": [
+    "numerical__cpu_usage_percent",
+    "numerical__ram_usage_percent",
+    "numerical__disk_usage_percent",
+    "numerical__network_usage_percent",
+    "numerical__active_jobs",
+    "numerical__idle_time_minutes",
+    "numerical__power_consumption_watts",
+    "numerical__temperature_celsius"
+  ],
+  "target_interpretation": "Existing categorical risk labels; label-generation process is undocumented in the supplied files. Not verified future failure prediction.",
+  "preprocessing_fit_partition": "train_only",
+  "artifacts": [
+    "X_holdout_processed.joblib",
+    "X_train_processed.joblib",
+    "groups_holdout.joblib",
+    "groups_train.joblib",
+    "holdout_positions.joblib",
+    "preprocessing_manifest.json",
+    "preprocessor.joblib",
+    "processed_feature_names.joblib",
+    "split_manifest.csv",
+    "train_positions.joblib",
+    "y_holdout.joblib",
+    "y_train.joblib"
+  ]
+}

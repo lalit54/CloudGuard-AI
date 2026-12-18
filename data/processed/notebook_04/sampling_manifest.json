@@ -1,0 +1,39 @@
+{
+  "notebook": "04_Sampling_Techniques_CloudGuard_AI_CORRECTED.ipynb",
+  "random_state": 42,
+  "source_dataset": "data/raw/Failure_Prediction.csv",
+  "source_rows": 25000,
+  "original_predictor_count": 8,
+  "training_rows": 20000,
+  "holdout_rows": 5000,
+  "training_servers": 120,
+  "holdout_servers": 30,
+  "server_overlap": 0,
+  "split_source": "Notebook 02 saved train_positions.joblib and holdout_positions.joblib",
+  "preprocessing_fit_partition": "training_only",
+  "sampling_fit_partition": "training_only",
+  "holdout_resampled": false,
+  "sampling_methods": [
+    "Random Oversampling",
+    "Random Undersampling",
+    "SMOTE",
+    "Borderline-SMOTE",
+    "SMOTE-Tomek"
+  ],
+  "smote_k_neighbors": 5,
+  "class_weights": {
+    "High": 3.4328870580157913,
+    "Low": 0.6568791670772162,
+    "Medium": 0.8429215661482699
+  },
+  "feature_names": [
+    "cpu_usage_percent",
+    "ram_usage_percent",
+    "disk_usage_percent",
+    "network_usage_percent",
+    "active_jobs",
+    "idle_time_minutes",
+    "power_consumption_watts",
+    "temperature_celsius"
+  ]
+}

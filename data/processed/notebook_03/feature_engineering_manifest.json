@@ -1,0 +1,67 @@
+{
+  "project": "CloudGuard AI",
+  "notebook": "03_Feature_Engineering_CloudGuard_AI_CORRECTED",
+  "source_dataset": "data/raw/Failure_Prediction.csv",
+  "source_dataset_sha256": "3caad84a485c1090a776abe5bfd2919c54e4d6197eaedc6d096c3cb87480b152",
+  "rows": 25000,
+  "original_predictor_count": 8,
+  "engineered_feature_count": 9,
+  "total_predictor_count": 17,
+  "original_features": [
+    "cpu_usage_percent",
+    "ram_usage_percent",
+    "disk_usage_percent",
+    "network_usage_percent",
+    "active_jobs",
+    "idle_time_minutes",
+    "power_consumption_watts",
+    "temperature_celsius"
+  ],
+  "engineered_features": [
+    "average_resource_utilization",
+    "maximum_resource_utilization",
+    "minimum_resource_utilization",
+    "resource_utilization_range",
+    "compute_utilization",
+    "storage_network_utilization",
+    "workload_level",
+    "idle_time_level",
+    "power_temperature_interaction"
+  ],
+  "predictor_features": [
+    "cpu_usage_percent",
+    "ram_usage_percent",
+    "disk_usage_percent",
+    "network_usage_percent",
+    "active_jobs",
+    "idle_time_minutes",
+    "power_consumption_watts",
+    "temperature_celsius",
+    "average_resource_utilization",
+    "maximum_resource_utilization",
+    "minimum_resource_utilization",
+    "resource_utilization_range",
+    "compute_utilization",
+    "storage_network_utilization",
+    "workload_level",
+    "idle_time_level",
+    "power_temperature_interaction"
+  ],
+  "target_column": "failure_risk",
+  "group_column": "node_id",
+  "target_interpretation": "Existing categorical risk labels; label-generation process is undocumented in the supplied files. Not verified future failure prediction.",
+  "split_manifest_source": "data/processed/notebook_02/split_manifest.csv",
+  "train_rows": 20000,
+  "holdout_rows": 5000,
+  "feature_notes": {
+    "average_resource_utilization": "Equal-weight mean of CPU, RAM, disk and network percentages; descriptive composite.",
+    "workload_level": "Exact copy of active_jobs; redundant alias.",
+    "idle_time_level": "Exact copy of idle_time_minutes; redundant alias.",
+    "power_temperature_interaction": "Exploratory product term; not causal evidence."
+  },
+  "artifacts": [
+    "cloudguard_engineered_dataset.csv",
+    "engineered_feature_names.csv",
+    "feature_engineering_manifest.json"
+  ]
+}

@@ -121,3 +121,82 @@ data/processed/notebook_10/*
 
 # Local dashboard backups (not part of the published project)
 backups/
+
+# --------------------------------------------------
+# Additional artifacts required by Notebook Presentation
+# --------------------------------------------------
+
+# Notebook 01: EDA figures and outlier report
+!reports/figures/01_target_distribution.png
+!reports/figures/01_numeric_feature_distributions.png
+!reports/figures/01_feature_correlation_heatmap.png
+!reports/figures/01_features_by_risk_label.png
+!reports/figures/01_iqr_boxplots.png
+!reports/figures/01_observations_per_server.png
+!reports/metrics/01_iqr_outlier_report.csv
+
+# Notebook 02: preprocessing manifests
+!data/processed/notebook_02/
+data/processed/notebook_02/*
+!data/processed/notebook_02/split_manifest.csv
+!data/processed/notebook_02/preprocessing_manifest.json
+
+# Notebook 03: feature engineering
+!data/processed/notebook_03/
+data/processed/notebook_03/*
+!data/processed/notebook_03/engineered_feature_names.csv
+!data/processed/notebook_03/feature_engineering_manifest.json
+!reports/figures/03_distribution_average_resource_utilization.png
+!reports/figures/03_distribution_compute_utilization.png
+!reports/figures/03_distribution_idle_time_level.png
+!reports/figures/03_distribution_maximum_resource_utilization.png
+!reports/figures/03_distribution_minimum_resource_utilization.png
+!reports/figures/03_distribution_power_temperature_interaction.png
+!reports/figures/03_distribution_resource_utilization_range.png
+!reports/figures/03_distribution_storage_network_utilization.png
+!reports/figures/03_distribution_workload_level.png
+!reports/figures/03_original_engineered_correlation_heatmap.png
+
+# Notebook 04: sampling
+!data/processed/notebook_04/
+data/processed/notebook_04/*
+!data/processed/notebook_04/sampling_class_counts.csv
+!data/processed/notebook_04/sampling_manifest.json
+!reports/figures/04_original_training_class_distribution.png
+!reports/figures/04_sampling_method_class_distributions.png
+
+# Notebook 05: traditional machine learning
+!data/processed/notebook_05/
+data/processed/notebook_05/*
+!data/processed/notebook_05/cross_validation_summary.csv
+!data/processed/notebook_05/feature_set_comparison.csv
+!reports/figures/05_traditional_ml_engineered_macro_f1.png
+!reports/figures/05_traditional_ml_original_macro_f1.png
+
+# Notebook 06: advanced ensembles
+!data/processed/notebook_06/
+data/processed/notebook_06/*
+!data/processed/notebook_06/advanced_ensemble_summary.csv
+!data/processed/notebook_06/boosting_summary.csv
+!reports/figures/06_advanced_ensemble_engineered_macro_f1.png
+!reports/figures/06_advanced_ensemble_original_macro_f1.png
+
+# Notebook 07: deep learning
+!data/processed/notebook_07/
+data/processed/notebook_07/*
+!data/processed/notebook_07/deep_learning_summary.csv
+!data/processed/notebook_07/deep_learning_comparison.csv
+!reports/figures/07_deep_learning_macro_f1_comparison.png
+!reports/figures/07_ann_original_confusion_matrix.png
+!reports/figures/07_ann_engineered_confusion_matrix.png
+!reports/figures/07_dnn_original_confusion_matrix.png
+!reports/figures/07_dnn_engineered_confusion_matrix.png
+
+# Notebook 08: additional holdout report
+!data/processed/notebook_08/holdout_classification_report.csv
+!reports/figures/08_tuning_cv_macro_f1.png
+!reports/figures/08_tuned_model_holdout_macro_f1.png
+!reports/figures/08_tuned_model_holdout_confusion_matrices.png
+
+# Notebook 10: policy comparison figure
+!reports/figures/10_policy_reward_comparison.png

@@ -1,0 +1,16 @@
+Method,Class,Count
+Random Oversampling,High,10149
+Random Oversampling,Low,10149
+Random Oversampling,Medium,10149
+Random Undersampling,High,1942
+Random Undersampling,Low,1942
+Random Undersampling,Medium,1942
+SMOTE,High,10149
+SMOTE,Low,10149
+SMOTE,Medium,10149
+Borderline-SMOTE,High,10149
+Borderline-SMOTE,Low,10149
+Borderline-SMOTE,Medium,10149
+SMOTE-Tomek,High,10147
+SMOTE-Tomek,Low,10062
+SMOTE-Tomek,Medium,10060
