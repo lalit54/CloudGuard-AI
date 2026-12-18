@@ -118,7 +118,7 @@ st.dataframe(
             "High Risk Recall": "{:.2%}",
         }
     ),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -158,7 +158,7 @@ fig.update_layout(
     showlegend=False,
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 
 st.divider()
@@ -177,7 +177,7 @@ if CV_RESULTS_PATH.exists():
 
     st.dataframe(
         cv_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 else:

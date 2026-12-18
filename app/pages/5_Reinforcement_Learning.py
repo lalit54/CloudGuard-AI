@@ -38,7 +38,7 @@ def show_figure(filename, caption=None):
     path = FIGURES_DIR / filename
 
     if path.exists():
-        st.image(str(path), caption=caption, use_container_width=True)
+        st.image(str(path), caption=caption, width="stretch")
     else:
         st.warning(f"Figure not found: {filename}")
 
@@ -142,7 +142,7 @@ if training_history is not None:
     with st.expander("View training history data"):
         st.dataframe(
             training_history,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -197,7 +197,7 @@ if policy_df is not None:
                     ).columns
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -235,7 +235,7 @@ if policy_df is not None:
 
         st.plotly_chart(
             fig_rewards,
-            use_container_width=True,
+            width="stretch",
         )
 
     else:
@@ -243,7 +243,7 @@ if policy_df is not None:
             "Could not identify the policy and mean reward columns. "
             "The original evaluation data is shown below."
         )
-        st.dataframe(policy_df, use_container_width=True)
+        st.dataframe(policy_df, width="stretch")
 
 st.divider()
 
@@ -261,7 +261,7 @@ if action_df is not None:
 
     st.dataframe(
         action_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -289,7 +289,7 @@ if action_df is not None:
 
         st.plotly_chart(
             fig_actions,
-            use_container_width=True,
+            width="stretch",
         )
 
 show_figure(
@@ -309,7 +309,7 @@ if q_table_df is not None:
     with st.expander("View Q-table action summary"):
         st.dataframe(
             q_table_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -354,7 +354,7 @@ if trajectory_df is not None:
     with st.expander("View representative trajectory data"):
         st.dataframe(
             trajectory_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

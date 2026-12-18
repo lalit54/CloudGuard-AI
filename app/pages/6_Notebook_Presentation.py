@@ -385,7 +385,7 @@ def display_artifact(relative_path, title):
     try:
         if path.suffix.lower() == ".csv":
             df = pd.read_csv(path)
-            st.dataframe(df.head(20), use_container_width=True)
+            st.dataframe(df.head(20), width="stretch")
             st.caption(
                 f"{len(df):,} rows × {len(df.columns):,} columns"
             )
@@ -417,7 +417,7 @@ def display_figures(figures):
             st.image(
                 str(path),
                 caption=path.stem.replace("_", " ").title(),
-                use_container_width=True,
+                width="stretch",
             )
 
 

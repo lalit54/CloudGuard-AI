@@ -38,7 +38,7 @@ def show_figure(filename, caption=None):
     path = FIGURES_DIR / filename
 
     if path.exists():
-        st.image(str(path), use_container_width=True)
+        st.image(str(path), width="stretch")
         if caption:
             st.caption(caption)
     else:
@@ -53,7 +53,7 @@ def find_feature_column(data):
         if column in data.columns:
             return column
 
-    return data.select_dtypes(include="object").columns[0]
+    return data.select_dtypes(include="str").columns[0]
 
 
 def find_importance_column(data, preferred=None):
@@ -96,7 +96,7 @@ st.header("Model Evaluation Summary")
 if summary_df is not None:
     st.dataframe(
         summary_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -153,12 +153,12 @@ if permutation_df is not None and not permutation_df.empty:
 
         st.plotly_chart(
             fig_permutation,
-            use_container_width=True,
+            width="stretch",
         )
 
         st.dataframe(
             permutation_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:
@@ -214,12 +214,12 @@ if shap_df is not None and not shap_df.empty:
 
         st.plotly_chart(
             fig_shap,
-            use_container_width=True,
+            width="stretch",
         )
 
         st.dataframe(
             shap_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:

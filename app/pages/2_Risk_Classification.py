@@ -245,7 +245,7 @@ with st.form("risk_classification_form"):
 
     submitted = st.form_submit_button(
         "🔍 Classify Server Risk",
-        use_container_width=True,
+        width="stretch",
     )
 
 
@@ -366,7 +366,7 @@ if submitted:
                 lambda value: f"{value:.2%}"
             )
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -385,7 +385,7 @@ if submitted:
 
     st.dataframe(
         readable_input,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
