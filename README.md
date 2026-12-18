@@ -1,5 +1,7 @@
 # ☁️ CloudGuard AI
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20CloudGuard%20AI-brightgreen?style=for-the-badge&logo=streamlit)](https://cloudguard-ai-psp64zqbyqtarjpbbkadpa.streamlit.app/)
+
 ### AI-Assisted Cloud Server Risk Classification & Simulated Resource Optimization
 
 CloudGuard AI is a machine learning research and portfolio project that explores cloud server risk classification, model explainability, and reinforcement learning-based resource-management decisions in a simulated environment.
