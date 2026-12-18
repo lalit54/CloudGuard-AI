@@ -58,6 +58,16 @@ models/reinforcement_learning/*
 !models/classification/.gitkeep
 !models/reinforcement_learning/.gitkeep
 
+# Include final trained classification models
+!models/classification/notebook_08/
+models/classification/notebook_08/*
+!models/classification/notebook_08/catboost.joblib
+!models/classification/notebook_08/extra_trees.joblib
+!models/classification/notebook_08/lightgbm.joblib
+!models/classification/notebook_08/logistic_regression.joblib
+!models/classification/notebook_08/random_forest.joblib
+!models/classification/notebook_08/xgboost.joblib
+
 # Generated reports
 reports/figures/*
 reports/metrics/*
